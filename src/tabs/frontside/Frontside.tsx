@@ -34,7 +34,8 @@ export function Frontside({handleVisPerson, handleShowBatchesAround}: Readonly<F
     const {
         data: utsendingerData,
         error: utsendingerError,
-        isLoading: utsendingerIsLoading
+        isLoading: utsendingerIsLoading,
+        mutate: mutateUtsendinger
     } = useFetchLiveUtsendinger(shouldRefresh)
     const {
         data: bestillingerData,
@@ -71,6 +72,11 @@ export function Frontside({handleVisPerson, handleShowBatchesAround}: Readonly<F
         }
     }
 
+    function handleResetUtsending(id:number){
+            resetUtsending(id)
+            mutateUtsendinger()
+    }
+    
     return (
         <VStack gap={"space-24"} padding={"space-24"}>
             <Heading size={"large"} spacing>Informasjon om Sokos-skattekort</Heading>
@@ -197,7 +203,7 @@ export function Frontside({handleVisPerson, handleShowBatchesAround}: Readonly<F
                                     <Table.DataCell>{toLocalDateTime(item.opprettet)}</Table.DataCell>
                                     <Table.DataCell>
                                         {item.failCount < 3 ? item.failCount :
-                                            <Button onClick={() => resetUtsending(item.id)} variant="secondary" >{item.failCount}Nullstill</Button>
+                                            <Button onClick={() => handleResetUtsending(item.id)} variant="secondary" >{item.failCount} (Nullstill)</Button>
                                     }</Table.DataCell>
                                 </Table.Row>))
                             }

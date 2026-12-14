@@ -36,8 +36,9 @@ export function useFetchLiveUtsendinger(shouldRefresh: boolean = false): {
     data: UtsendingerResponse | undefined;
     error: Error;
     isLoading: boolean;
+    mutate: KeyedMutator<UtsendingerResponse>
 } {
-    const {data, error, isLoading} = useSWR<UtsendingerResponse>(
+    const {data, error, isLoading, mutate} = useSWR<UtsendingerResponse>(
         "/utsendinger",
         {
             ...swrConfig<UtsendingerResponse, string>(
@@ -54,7 +55,7 @@ export function useFetchLiveUtsendinger(shouldRefresh: boolean = false): {
             shouldRetryOnError: false,
         }
     )
-    return {data, error, isLoading};
+    return {data, error, isLoading, mutate};
 }
 
 export function useFetchNoekkelinformasjon(shouldRefresh: boolean = false): {
