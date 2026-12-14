@@ -91,6 +91,9 @@ export const handlers = [
         reranIds.push(id)
         return new HttpResponse(null, {status: 202})
     }),
+    http.patch("/api/v1/admin/utsendinger/:id", async () => {
+        return new HttpResponse(null, {status: 202})
+    }),
     http.post("/api/v1/skattekort/bestillingbulk/:forsystem/:year", async ({params}) => {
         const aar = params.year;
         if (!skattekortYears().includes(Number(aar))) return HttpResponse.json({message: "Feilmelding fra backend om inntektsår"}, {status: 400});

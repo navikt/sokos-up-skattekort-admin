@@ -7,7 +7,8 @@ import {
     useFetchAlleUferdigeBestillingsbatcher, useFetchLiveBestillinger,
     useFetchNoekkelinformasjon,
     useFetchLiveUtsendinger,
-    rerunBestillingsbatch
+    rerunBestillingsbatch, 
+    resetUtsending
 } from "./api/api";
 
 export type FrontsideProps = {
@@ -194,7 +195,10 @@ export function Frontside({handleVisPerson, handleShowBatchesAround}: Readonly<F
                                     <Table.DataCell>{item.forsystem}</Table.DataCell>
                                     <Table.DataCell>{item.inntektsaar}</Table.DataCell>
                                     <Table.DataCell>{toLocalDateTime(item.opprettet)}</Table.DataCell>
-                                    <Table.DataCell>{item.failCount}</Table.DataCell>
+                                    <Table.DataCell>
+                                        {item.failCount < 3 ? item.failCount :
+                                            <Button onClick={() => resetUtsending(item.id)} variant="secondary" >{item.failCount}Nullstill</Button>
+                                    }</Table.DataCell>
                                 </Table.Row>))
                             }
                         </Table.Body>
