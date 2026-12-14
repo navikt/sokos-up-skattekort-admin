@@ -73,8 +73,9 @@ export function Frontside({handleVisPerson, handleShowBatchesAround}: Readonly<F
     }
 
     function handleResetUtsending(id:number){
-            resetUtsending(id)
-            mutateUtsendinger()
+            resetUtsending(id).then(() => {
+                mutateUtsendinger()
+            })
     }
     
     return (

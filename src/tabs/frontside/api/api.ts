@@ -119,12 +119,10 @@ export async function rerunBestillingsbatch(id: number) {
         return "Success";
     })
 }
-export async function resetUtsending(id: number) {
-    return await axiosPatchFetcher(
+export function resetUtsending(id: number) {
+    return axiosPatchFetcher(
         BASE_URI.SOKOS_SKATTEKORT_ADMIN_API,
         `/utsendinger/${id}`,
-    ).then(() => {
-        return "Success";
-    })
+    )
 }
 
